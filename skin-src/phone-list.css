@@ -1,0 +1,15 @@
+/* the list: the rail and the place's channels fill the window */
+%base { grid-template-columns: [start] 72px [guildsEnd] minmax(0, 1fr) [channelsEnd] 0 [end] !important; }
+%page { display: none !important; }
+%sidebarList { width: auto !important; max-width: none !important; padding-right: 8px; }
+%sidebar { width: 100% !important; }
+%panels { width: auto !important; }
+
+/* phone list: the account bar's surface follows the bar (it was drawn at the desktop width, so the gear hung outside);
+   44 px touch keys make it 56 tall, a full pill; its foot shares the rail inset's 8 px line */
+%panels { bottom: 8px !important; }
+%panels::before { left: 79px !important; right: 11px !important; width: auto !important; border-radius: 28px !important; }
+%panels > [class*="container_g6VwXp"] { height: 56px !important; min-height: 56px !important; border-radius: 28px !important; }
+%panels:has([class*="rtcConnectionStatus_"]) > [class*="container_g6VwXp"] { border-radius: 0 0 28px 28px !important; }
+%panels > [class*="wrapper_9U6LUN"]:has([class*="rtcConnectionStatus_"]) { border-radius: 28px 28px 0 0 !important; }
+%sidebarList { padding-bottom: 80px !important; }

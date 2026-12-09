@@ -1,0 +1,24 @@
+/* LumaUI dark tokens (kit/lumakit.css), as --lu-*. base.css maps Discord's tokens onto these. */
+html {
+  --lu-acc: 250;
+  --lu-frame: #202124; --lu-frame-grad: linear-gradient(180deg, #232428, #1c1d20); --lu-isle: #25282d; --lu-side: oklch(0.182 0.006 265);
+  --lu-raised: oklch(0.375 0.008 265); --lu-pop: #2e3137; --lu-card: oklch(0.35 0.007 265); --lu-bar: #2e3137;
+  --lu-ink: oklch(0.965 0.003 265); --lu-ink-2: oklch(0.82 0.005 265); --lu-ink-3: oklch(0.65 0.006 265); --lu-ink-4: oklch(0.5 0.006 265);
+  --lu-fill-0: oklch(1 0 0 / .035); --lu-fill-1: oklch(1 0 0 / .07); --lu-fill-2: oklch(1 0 0 / .1); --lu-fill-3: oklch(1 0 0 / .16); --lu-hair: oklch(1 0 0 / .075);
+  --lu-acc-ink: oklch(0.82 0.09 250); --lu-acc-soft: oklch(0.75 0.09 250 / .16); --lu-prog: oklch(0.76 0.11 250); --lu-link: oklch(0.8 0.1 250);
+  --lu-good: oklch(0.76 0.15 150); --lu-warn: oklch(0.8 0.14 75); --lu-danger: oklch(0.7 0.17 25); --lu-red: oklch(0.63 0.2 25); --lu-gold: oklch(0.8 0.14 80);
+  --lu-key: oklch(0.89 0.004 265); --lu-key-hi: oklch(0.93 0.003 265); --lu-key-ink: oklch(0.2 0.006 265);
+  --lu-key-edge: inset 0 1px 0 rgba(255,255,255,.75), 0 0 0 1px rgba(0,0,0,.45), 0 1px 3px rgba(0,0,0,.4);
+  --lu-well: oklch(0.212 0.006 265); --lu-well-edge: inset 0 0 0 1px rgba(0,0,0,.42), inset 0 1px 2px rgba(0,0,0,.35), 0 1px 0 oklch(1 0 0 / .05);
+  --lu-chip: oklch(0.405 0.008 265); --lu-chip-edge: inset 0 1px 0 oklch(1 0 0 / .1), 0 0 0 1px rgba(0,0,0,.32), 0 1px 2px rgba(0,0,0,.35);
+  --lu-bar-edge: inset 0 1px 0 rgba(255,255,255,.07), inset 0 0 0 1px rgba(255,255,255,.05), 0 0 0 1px rgba(0,0,0,.5), 0 12px 32px -8px rgba(0,0,0,.6), 0 2px 6px rgba(0,0,0,.3);
+  --lu-sh-float: 0 0 0 .5px oklch(1 0 0 / .1), 0 12px 32px -8px rgba(0,0,0,.6), 0 2px 6px rgba(0,0,0,.25);
+  --lu-isle-in: inset 0 0 0 1px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.04), inset 0 3px 8px -2px rgba(0,0,0,.4); --lu-isle-out: 0 0 0 1px rgba(255,255,255,.03);
+  --lu-outline: rgba(255,255,255,.08); --lu-scrim: rgba(0,0,0,.55);
+  --dk-head-sh: rgba(0,0,0,.55);   /* the drop shadow under a channel header */
+  --dk-tray: color-mix(in srgb, #1d1e21, black 16%);   /* the rail inset's tint over the frame's foot, opaque: the pinned tray */
+  --lu-rim: inset 0 1px 0 rgba(255,255,255,.06);   /* kit --rim */
+  --dk-wash: linear-gradient(180deg, oklch(0.4 0.08 268 / .35), transparent 380px);   /* mockup .mwash on the conversation island */
+  --lu-wash: linear-gradient(180deg, oklch(0.42 0.07 250 / .26), transparent 300px);
+  color-scheme: dark;
+}

@@ -1,0 +1,2 @@
+/* A handheld (phone): the shell owns the window. It is the screen, so no window outline. */
+#app-mount::after { display: none !important; }

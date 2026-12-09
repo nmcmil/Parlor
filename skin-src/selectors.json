@@ -1,0 +1,161 @@
+{
+ "_": "Discord's hashed class names, in one place. cls = the current full class; prefix (when set) also matches any later hash of the same module, for names unique enough to be safe. Source: the live client (checked with PARLOR_PROBE) and maintained public themes, Dec 2026.",
+ "base": {
+  "cls": "base_pog62O"
+ },
+ "content": {
+  "cls": "content_pog62O"
+ },
+ "page": {
+  "cls": "page_pog62O"
+ },
+ "sidebar": {
+  "cls": "sidebar_pog62O"
+ },
+ "guilds": {
+  "cls": "guilds_pog62O",
+  "prefix": "guilds_"
+ },
+ "sidebarList": {
+  "cls": "sidebarList_pog62O",
+  "prefix": "sidebarList_"
+ },
+ "panels": {
+  "cls": "panels_pog62O",
+  "prefix": "panels_"
+ },
+ "bar": {
+  "cls": "bar_3zSH5d"
+ },
+ "barTitle": {
+  "cls": "title_3zSH5d"
+ },
+ "barTrailing": {
+  "cls": "trailing_3zSH5d"
+ },
+ "backForward": {
+  "cls": "backForwardButtons_nS9Yqn",
+  "prefix": "backForwardButtons_"
+ },
+ "chat": {
+  "cls": "chat_z_gUBg"
+ },
+ "chatContent": {
+  "cls": "chatContent_z_gUBg",
+  "prefix": "chatContent_"
+ },
+ "chatHeader": {
+  "cls": "subtitleContainer_z_gUBg",
+  "prefix": "subtitleContainer_"
+ },
+ "form": {
+  "cls": "form_z_gUBg"
+ },
+ "textArea": {
+  "cls": "channelTextArea_z_gUBg",
+  "prefix": "channelTextArea_"
+ },
+ "scrollerSpacer": {
+  "cls": "scrollerSpacer_8AE1Qq"
+ },
+ "membersWrap": {
+  "cls": "membersWrap_86es0b",
+  "prefix": "membersWrap_"
+ },
+ "members": {
+  "cls": "container_86es0b"
+ },
+ "friends": {
+  "cls": "container_zrUwGA"
+ },
+ "friendsBar": {
+  "cls": "container_ybUK7Z"
+ },
+ "nowPlaying": {
+  "cls": "nowPlayingColumn_zrUwGA",
+  "prefix": "nowPlayingColumn_"
+ },
+ "privateChannels": {
+  "cls": "privateChannels_u88IQl",
+  "prefix": "privateChannels_"
+ },
+ "serverHeader": {
+  "cls": "header_XH4OpX"
+ },
+ "channelRow": {
+  "cls": "wrapper_TNyK-N"
+ },
+ "channelLink": {
+  "cls": "link_TNyK-N"
+ },
+ "listItem": {
+  "cls": "listItem_rwEpIL",
+  "prefix": "listItem_"
+ },
+ "message": {
+  "cls": "message_SY_P2T"
+ },
+ "mentioned": {
+  "cls": "mentioned_SY_P2T"
+ },
+ "embed": {
+  "cls": "embedFull_XyW1ZT",
+  "prefix": "embedFull_"
+ },
+ "popout": {
+  "cls": "container_dvN-MP"
+ },
+ "menu": {
+  "cls": "menu_M3qk4j"
+ },
+ "tooltip": {
+  "cls": "tooltip_ZDdyhE"
+ },
+ "modal": {
+  "cls": "modal__F9ieB"
+ },
+ "settingsSidebar": {
+  "cls": "sidebarRegionScroller_jnk11m",
+  "prefix": "sidebarRegionScroller_"
+ },
+ "settingsContent": {
+  "cls": "contentRegion_jnk11m",
+  "prefix": "contentRegion_"
+ },
+ "callContainer": {
+  "cls": "callContainer_hbKzX7"
+ },
+ "searchResults": {
+  "cls": "searchResultsWrap_QHVbp3",
+  "prefix": "searchResultsWrap_"
+ },
+ "newMessagesBar": {
+  "cls": "newMessagesBar_j9Vvzj",
+  "prefix": "newMessagesBar_"
+ },
+ "unreadDivider": {
+  "cls": "divider_4TfzT5"
+ },
+ "authBox": {
+  "cls": "",
+  "prefix": "authBox_"
+ },
+ "authWrapper": {
+  "cls": "",
+  "prefix": "characterBackground_"
+ },
+ "boostGoal": {
+  "cls": "container_BFMMcK"
+ },
+ "tabBar": {
+  "cls": "",
+  "prefix": "tabBar_"
+ },
+ "peopleRow": {
+  "cls": "",
+  "prefix": "peopleListItem_"
+ },
+ "settings": {
+  "_raw": "[class*=\"modal__\"]:has(nav[aria-label=\"Settings pages\"])"
+ }
+}

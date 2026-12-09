@@ -1,0 +1,4 @@
+/* the page: the conversation fills the window; Back (our title row) returns to the list */
+%base { grid-template-columns: [start] 0 [guildsEnd] 0 [channelsEnd] minmax(0, 1fr) [end] !important; }
+%sidebar, %guilds, %panels { display: none !important; }
+%page { padding: 0 8px 8px 8px !important; }

@@ -1,0 +1,11 @@
+/* phone conversation: one header row (Back + the name) on top, the conversation edge to edge under it, the composer
+   floating at the foot. No title strip, no framed card: the phone's screen is the window. Back (our chrome) sits in
+   the header's first 52 px as a 44 px touch target. */
+%base { --custom-app-top-bar-height: 0px !important; }
+%page { padding: 0 !important; }
+%chat, %friends, %callContainer, %searchResults { border-radius: 0 !important; box-shadow: none !important; }
+%chat %chatContent { border-radius: 0 !important; }
+section[aria-label="Channel header"] { height: 56px !important; min-height: 56px !important; padding: 4px 8px 4px 52px !important; border-radius: 0 !important; }
+/* a conversation without a channel tile (DMs): no empty tile column, the name sits right after Back */
+section[aria-label="Channel header"] [class*="children_"]:not(:has(> [class*="channelIcon_"])) { grid-template-columns: minmax(0, 1fr) !important; column-gap: 0 !important; }
+section[aria-label="Channel header"] [class*="children_"]:not(:has(> [class*="channelIcon_"])) > * { grid-column: 1 !important; }

@@ -1,0 +1,213 @@
+/* Phone (window under 560): list, then page, as in the mockup. Only one of phone-list.css / phone-page.css is
+   inserted at a time. The members list never shows here (it's a drawer in the mockup; Discord opens it as a page). */
+aside%membersWrap, %nowPlaying { display: none !important; }
+%chat:has(aside%membersWrap) %chatHeader { margin-right: 0 !important; }
+%barTrailing { display: none !important; }
+%textArea [class*="scrollableContainer_"] { border-radius: 16px !important; }
+%form { padding: 0 8px 8px !important; }
+section[aria-label="Channel header"] [class*="search_"], section[aria-label="Channel header"] [class*="toolbar_"] > :not([aria-label="Show Member List"]):not([aria-label="Hide Member List"]) { display: none !important; }
+/* sign-in on a phone: Discord makes the card fill the room; let it sit on the frame */
+%authBox { background: transparent !important; box-shadow: none !important; border-radius: 0 !important; }
+/* dialogs on a phone: a bottom drawer, clear of the title row (LumaUI phone sheets rise from the bottom) */
+[class*="fullscreenOnMobile_"], [class*="modal__"]:not(:has(nav[aria-label="Settings pages"])), [class*="root__KoJTP"]:not(:has(nav[aria-label="Settings pages"])) { position: fixed !important; left: 8px !important; right: 8px !important; bottom: 8px !important; top: auto !important; width: auto !important; min-width: 0 !important; max-width: none !important; height: auto !important; min-height: 0 !important; max-height: calc(100% - 62px) !important; border-radius: 20px !important; }
+/* the room on a phone (mockup .dc-ph .dc-call): the bar alone, centred, 12 px up; 48 px keys r 20, padding 6, r 26; Leave a 56 x 48 red key */
+%callContainer [class*="edgeControls_"] { display: none !important; }
+%callContainer [class*="bottomControls_"] { bottom: 12px !important; height: 60px !important; }
+%callContainer [class*="centerControls_"] [class*="wrapper_"] { padding: 6px !important; gap: 6px !important; border-radius: 26px !important; }
+%callContainer [class*="buttonSection_"] { gap: 6px !important; }
+%callContainer [class*="centerButton_"]:not([class*="disconnect_"]) { width: 48px !important; height: 48px !important; border-radius: 20px !important; }
+%callContainer [class*="centerButton_"]:not([class*="disconnect_"]) :is(svg, [class*="controlIcon_"], [class*="iconWrapper_"]) { width: 20px !important; height: 20px !important; }
+%callContainer [class*="centerControls_"] [class*="contextMenuNub_"] { width: 24px !important; height: 48px !important; border-radius: 20px !important; }
+%callContainer [class*="centerButton_"][class*="disconnect_"] { width: 56px !important; height: 48px !important; padding: 0 !important; justify-content: center !important; border-radius: 20px !important; }
+%callContainer [class*="centerButton_"][class*="disconnect_"]::after { content: none !important; }
+/* the header floats as a chip over the room (mockup phone room) */
+%callContainer [class*="headerBar_"] { position: absolute !important; top: 8px !important; left: 8px !important; right: auto !important; width: auto !important; height: 48px !important; padding: 4px 14px 4px 4px !important; border-radius: 16px !important; background: var(--lu-bar) !important; box-shadow: var(--lu-bar-edge) !important; }
+%callContainer [class*="headerBar_"] [class*="channelIcon_"] { width: 38px !important; height: 38px !important; margin-right: 10px !important; }
+%callContainer [class*="headerBar_"] [class*="toolbar_"] { margin-left: 8px; }
+%callContainer [class*="headerWrapper_"] { background: transparent !important; }
+/* the dock on a phone: 52 px rows, 44 px keys r 16, 15 / 12.5 type */
+%panels [class*="connection_9U6LUN"], %panels > [class*="container_g6VwXp"] { min-height: 52px !important; }
+%panels [class*="connection_9U6LUN"] { height: 52px !important; }
+%panels :is([class*="voiceButtonsContainer_"], [class*="buttons_g6VwXp"]) button:not([class*="buttonChevron_"]) { width: 44px !important; height: 44px !important; border-radius: 16px !important; }
+%panels :is([class*="rtcConnectionStatusLabel_"], [class*="nameTag_"] [class*="title_"]), %panels :is([class*="rtcConnectionStatusLabel_"], [class*="nameTag_"] [class*="title_"]) * { font-size: 15px !important; line-height: 19px !important; height: auto !important; }
+%panels [class*="labelWrapper_"] [class*="channel_9U6LUN"] *, %panels [class*="panelSubtextContainer_"] * { font-size: 12.5px !important; }
+%panels > [class*="wrapper_9U6LUN"], %panels > [class*="container_g6VwXp"] { width: auto !important; margin-right: 11px !important; }
+%panels > [class*="wrapper_9U6LUN"]:has([class*="rtcConnectionStatus_"]) { width: auto !important; margin-right: 11px !important; }
+%callContainer [class*="headerBar_"] { width: max-content !important; max-width: calc(100% - 16px) !important; }
+%callContainer [class*="headerBar_"] [class*="upperContainer_"], %callContainer [class*="headerBar_"] [class*="children_"] { flex: none !important; width: auto !important; min-width: 0; height: 40px !important; align-items: center; }
+%callContainer [class*="headerBar_"] [class*="titleWrapper_"], %callContainer [class*="headerBar_"] h1 { display: flex !important; align-items: center; flex: none !important; }
+%callContainer [class*="headerBar_"] [class*="upperContainer_"] { width: max-content !important; contain: none !important; overflow: visible !important; }
+%callContainer [class*="headerBar_"] [class*="toolbar_"] { width: auto !important; flex: none !important; }
+%callContainer [class*="headerBar_"] { height: 48px !important; min-height: 0 !important; }
+%callContainer [class*="headerBar_"], %callContainer [class*="headerBar_"] * { container-type: normal !important; contain: none !important; }
+
+/* ── Settings on a phone (Design Center: phone-settings-*): title row / section strip / sub-page tabs / page, all on one screen ── */
+%settings { inset: 46px 0 0 0 !important; border-radius: 0 0 20px 20px !important; background: var(--lu-isle) !important; }
+%settings [class*="container_NdjzJd"] { flex-direction: column !important; position: relative; height: 100%; }
+/* the page's own header becomes the title row: close at the left, the page name, search at the right */
+%settings [class*="content_3Rvb29"] { display: contents !important; }
+%settings [class*="contentHeader_"] { order: 1; flex: none; height: 56px !important; padding: 0 56px 0 52px !important; display: flex !important; align-items: center; }
+%settings [class*="contentHeader_"] > [class*="contentHeaderLeft_"] { max-width: none !important; margin: 0 !important; }
+%settings [class*="contentHeader_"] [class*="breadcrumbText_"] { font-size: 22px !important; line-height: 28px !important; }
+%settings [class*="contentHeader_"] [class*="breadcrumb_"]:not(:last-child) { display: none !important; }
+%settings [class*="contentHeader_"] button[aria-label="Close"] { left: 12px !important; right: auto !important; top: 10px !important; width: 36px !important; height: 36px !important; }
+%settings [class*="contentBody_"] { order: 3; flex: 1; min-height: 0; }
+%settings:has([class*="item_xyJHva"][class*="active_xyJHva"] + [class*="subnavContainer_"] [class*="subnav_"]) [class*="contentBody_"] { margin-top: 44px; }
+/* the strip: account chip, then every section as a chip, scrolling sideways; group names as small labels */
+%settings aside[class*="sidebar_cR4ic2"] { order: 2; flex: none !important; width: 100% !important; height: 56px !important; display: flex !important; align-items: center; gap: 6px; padding: 0 12px !important; overflow-x: auto !important; overflow-y: hidden !important; scrollbar-width: none; }
+%settings :is([class*="fixedContent_"], nav[aria-label="Settings pages"], [class*="navScroller_"], [class*="sublist_cR4ic2"], li[class*="section_cR4ic2"], [class*="sectionList_"], li[class*="itemContainer_xyJHva"], [class*="fixedContent_"] > div) { display: contents !important; }
+%settings [class*="sectionLabel_"] { flex: none; margin: 0 2px 0 8px !important; }
+%settings [class*="sectionLabel_"] h3 { white-space: nowrap; }
+%settings [class*="item_xyJHva"] { flex: none !important; height: 40px !important; padding: 0 14px !important; border-radius: 14px !important; background: var(--lu-fill-1) !important; }
+%settings [class*="item_xyJHva"][class*="active_"] { background: var(--lu-chip) !important; box-shadow: var(--lu-chip-edge) !important; }
+%settings [class*="item_xyJHva"] [class*="itemContent_"] { gap: 8px !important; }
+%settings [class*="item_xyJHva"] [class*="itemContent_"] div, %settings [class*="item_xyJHva"] [class*="itemContent_"] div * { font-size: 14px !important; white-space: nowrap; }
+%settings [class*="item_xyJHva"]:has([class*="profileCustomizationTab_"]) { height: 40px !important; padding: 0 12px 0 4px !important; border-radius: 14px !important; background: var(--lu-fill-1) !important; }
+%settings [class*="profileCustomizationTab_"] > [class*="wrapper_"], %settings [class*="profileCustomizationTab_"] > [class*="wrapper_"] svg { width: 32px !important; height: 32px !important; }
+%settings [class*="profileCustomizationTab_"] [class*="textContainer_"] > div:first-child { font-size: 13px !important; line-height: 16px !important; white-space: nowrap; }
+/* search: a 36 px key at the title row's right; it opens over the row */
+%settings [class*="searchBarContainer_"] { position: absolute !important; top: 10px; right: 12px; width: 36px !important; height: 36px !important; margin: 0 !important; z-index: 3; transition: width .2s; }
+%settings [class*="searchBarContainer_"]:focus-within { width: calc(100% - 24px) !important; }
+%settings [class*="searchBarContainer_"] [class*="wrapper_"] { height: 36px !important; background: transparent !important; box-shadow: none !important; }
+%settings [class*="searchBarContainer_"]:focus-within [class*="wrapper_"] { background: var(--lu-well) !important; box-shadow: var(--lu-well-edge) !important; }
+%settings [class*="searchBarContainer_"]:not(:focus-within) input { opacity: 0; }
+/* the selected section's sub-pages: tabs under the strip */
+%settings [class*="subnavContainer_"]:has([class*="subnav_"]) { position: absolute !important; top: 112px; left: 0; right: 0; height: 44px; padding: 0 12px 8px !important; margin: 0 !important; overflow-x: auto; scrollbar-width: none; box-shadow: inset 0 -1px 0 var(--lu-hair); }
+%settings [class*="subnav_8qMUr2"] { display: flex !important; gap: 4px !important; margin: 0 !important; padding: 0 !important; height: 36px; align-items: center; }
+%settings [class*="subnav_8qMUr2"] > :is([class*="track_"], [class*="thumbAnchor_"]) { display: none !important; }
+%settings [class*="subnav_8qMUr2"] > div:not([class]) { flex: none; }
+%settings [class*="item_8qMUr2"] { height: 32px !important; padding: 0 10px !important; border-radius: 10px !important; }
+%settings [class*="item_8qMUr2"] *, %settings [class*="item_8qMUr2"] { font-size: 14px !important; white-space: nowrap; }
+%settings [class*="item_8qMUr2"][class*="active_"] { background: var(--lu-fill-2) !important; }
+/* the page: the full width, cards edge to edge with 16 px margins */
+%settings [class*="content_3Rvb29"] [class*="categories_"], %settings [class*="contentBody_"] [class*="categories_"] { width: auto !important; padding: 0 16px !important; }
+%settings [class*="contentBody_"] [class*="container_Gl6U0S"] { max-width: none !important; }
+%settings aside[class*="sidebar_cR4ic2"] { justify-content: flex-start !important; }
+%settings :is([class*="panel_nNq2Vb"], [class*="scroller_nNq2Vb"]) { width: auto !important; padding-left: 0 !important; padding-right: 0 !important; margin-left: 0 !important; margin-right: 0 !important; }
+%settings [class*="categories_"] { padding: 0 12px !important; }
+%settings [class*="categories_"] > [class*="container_Gl6U0S"] { width: 100% !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; }
+%settings { padding: 0 !important; }
+/* list state (Discord marks it mobileNavigationOpen): the Settings app's phone list (phone .cfside): large title, account card, 44 px rows, search at the foot */
+%settings:has(aside[class*="mobileNavigationOpen_"]) [class*="contentBody_"], %settings:has(aside[class*="mobileNavigationOpen_"]) [class*="contentHeaderLeft_"] { display: none !important; }
+%settings:has(aside[class*="mobileNavigationOpen_"]) [class*="contentHeader_"] { position: absolute !important; top: 18px; right: 12px; height: 36px !important; width: 36px !important; padding: 0 !important; z-index: 4; }
+%settings:has(aside[class*="mobileNavigationOpen_"]) [class*="contentHeader_"] button[aria-label="Close"] { position: static !important; }
+%settings:has(aside[class*="mobileNavigationOpen_"]) aside[class*="sidebar_cR4ic2"] { order: 1; display: flex !important; flex-direction: column !important; align-items: stretch !important; flex: 1 !important; height: auto !important; min-height: 0; overflow: hidden !important; padding: 0 12px !important; }
+%settings:has(aside[class*="mobileNavigationOpen_"]) aside[class*="sidebar_cR4ic2"]::before { content: "Settings"; display: block; padding: 18px 8px 14px; font-size: 30px; font-weight: 700; line-height: 36px; letter-spacing: -.02em; color: var(--lu-ink); }
+%settings:has(aside[class*="mobileNavigationOpen_"]) :is([class*="fixedContent_"], [class*="sublist_cR4ic2"], li[class*="section_cR4ic2"], li[class*="itemContainer_xyJHva"], [class*="fixedContent_"] > div) { display: block !important; width: auto !important; height: auto !important; overflow: visible !important; padding: 0 !important; margin: 0 !important; -webkit-mask: none !important; }
+%settings:has(aside[class*="mobileNavigationOpen_"]) [class*="sectionList_"] { display: grid !important; gap: 0 !important; }
+%settings:has(aside[class*="mobileNavigationOpen_"]) [class*="sectionLabel_"] { margin: 18px 10px 6px !important; }
+%settings:has(aside[class*="mobileNavigationOpen_"]) [class*="sectionLabel_"] h3 { font-size: 12.5px !important; }
+%settings:has(aside[class*="mobileNavigationOpen_"]) [class*="item_xyJHva"]:not(:has([class*="profileCustomizationTab_"])) { height: 44px !important; padding: 0 10px !important; border-radius: 12px !important; background: transparent !important; box-shadow: none !important; color: var(--lu-ink) !important; }
+%settings:has(aside[class*="mobileNavigationOpen_"]) [class*="item_xyJHva"]:hover { background: var(--lu-fill-1) !important; }
+%settings:has(aside[class*="mobileNavigationOpen_"]) [class*="item_xyJHva"] [class*="itemContent_"] { gap: 14px !important; }
+%settings:has(aside[class*="mobileNavigationOpen_"]) [class*="item_xyJHva"] [class*="itemContent_"] div, %settings:has(aside[class*="mobileNavigationOpen_"]) [class*="item_xyJHva"] [class*="itemContent_"] div * { font-size: 15px !important; font-weight: 400 !important; line-height: 20px !important; color: var(--lu-ink) !important; }
+%settings:has(aside[class*="mobileNavigationOpen_"]) [class*="icon_xyJHva"] { width: 20px !important; height: 20px !important; color: var(--lu-ink-2) !important; }
+%settings:has(aside[class*="mobileNavigationOpen_"]) [class*="subnavContainer_"] { display: none !important; }
+%settings:has(aside[class*="mobileNavigationOpen_"]) [class*="item_xyJHva"]:has([class*="profileCustomizationTab_"]) { height: 56px !important; padding: 0 12px !important; margin: 0 0 4px !important; border-radius: 16px !important; background: var(--lu-well) !important; box-shadow: var(--lu-well-edge) !important; display: flex !important; align-items: center; }
+%settings:has(aside[class*="mobileNavigationOpen_"]) [class*="profileCustomizationTab_"] > [class*="wrapper_"], %settings:has(aside[class*="mobileNavigationOpen_"]) [class*="profileCustomizationTab_"] > [class*="wrapper_"] svg { width: 36px !important; height: 36px !important; }
+%settings:has(aside[class*="mobileNavigationOpen_"]) [class*="profileCustomizationTab_"] [class*="textContainer_"] > div:first-child { font-size: 15px !important; line-height: 19px !important; }
+%settings:has(aside[class*="mobileNavigationOpen_"]) [class*="searchBarContainer_"] { position: absolute !important; top: auto !important; bottom: 12px !important; left: 12px !important; right: 12px !important; width: auto !important; height: 48px !important; z-index: 3; }
+%settings:has(aside[class*="mobileNavigationOpen_"]) [class*="searchBarContainer_"] [class*="wrapper_"] { height: 48px !important; border-radius: 16px !important; background: var(--lu-bar) !important; box-shadow: var(--lu-bar-edge) !important; }
+%settings:has(aside[class*="mobileNavigationOpen_"]) [class*="searchBarContainer_"] input { opacity: 1 !important; height: 48px !important; font-size: 15px !important; }
+/* the list needs its own close: Discord's close lives in the hidden page header, so the title row gets none; Escape and the chrome Back still close */
+%settings aside[class*="sidebar_cR4ic2"] { box-sizing: border-box !important; }
+%settings:has(aside[class*="mobileNavigationOpen_"]) [class*="fixedContent_"] { position: static !important; }
+%settings aside[class*="sidebar_cR4ic2"]:not([class*="mobileNavigationOpen_"]) { flex-direction: row !important; align-items: center !important; justify-content: flex-start !important; flex-wrap: nowrap !important; }
+%settings aside[class*="sidebar_cR4ic2"]:not([class*="mobileNavigationOpen_"]) [class*="item_xyJHva"]:not(:has([class*="profileCustomizationTab_"])) { height: 40px !important; padding: 0 14px !important; border-radius: 14px !important; background: var(--lu-fill-1) !important; box-shadow: none !important; color: var(--lu-ink-2) !important; }
+%settings aside[class*="sidebar_cR4ic2"]:not([class*="mobileNavigationOpen_"]) [class*="item_xyJHva"][class*="active_"]:not(:has([class*="profileCustomizationTab_"])) { background: var(--lu-chip) !important; box-shadow: var(--lu-chip-edge) !important; color: var(--lu-ink) !important; scroll-initial-target: nearest; }
+%settings aside[class*="sidebar_cR4ic2"]:not([class*="mobileNavigationOpen_"]) [class*="item_xyJHva"] [class*="itemContent_"] div, %settings aside[class*="sidebar_cR4ic2"]:not([class*="mobileNavigationOpen_"]) [class*="item_xyJHva"] [class*="itemContent_"] div * { font-size: 14px !important; font-weight: 500 !important; }
+%settings aside[class*="sidebar_cR4ic2"]:not([class*="mobileNavigationOpen_"]) [class*="newBadge_"], %settings aside[class*="sidebar_cR4ic2"]:not([class*="mobileNavigationOpen_"]) [class*="textBadge_"] { display: none !important; }
+%settings [class*="panel_nNq2Vb"] { padding-top: 0 !important; }
+%settings [class*="categories_"] { padding-top: 12px !important; }
+%settings [class*="contentBody_"] [class*="scroller_nNq2Vb"] { padding-top: 0 !important; }
+%settings [class*="panel_nNq2Vb"] { margin-top: 16px !important; margin-bottom: 24px !important; }
+/* (after the desktop Settings port) phone page state keeps its search key in the title row and its tabs in a row */
+%settings aside[class*="sidebar_cR4ic2"]:not([class*="mobileNavigationOpen_"]) [class*="searchBarContainer_"] { position: absolute !important; top: 10px !important; right: 12px !important; left: auto !important; bottom: auto !important; width: 36px !important; margin: 0 !important; order: 0; }
+%settings aside[class*="sidebar_cR4ic2"]:not([class*="mobileNavigationOpen_"]) [class*="searchBarContainer_"]:focus-within { width: calc(100% - 24px) !important; }
+%settings aside[class*="sidebar_cR4ic2"]:not([class*="mobileNavigationOpen_"]) { padding-bottom: 0 !important; }
+%settings aside[class*="sidebar_cR4ic2"]:not([class*="mobileNavigationOpen_"]) [class*="subnav_8qMUr2"] { flex-direction: row !important; display: flex !important; }
+%settings aside[class*="sidebar_cR4ic2"]:not([class*="mobileNavigationOpen_"]) [class*="item_8qMUr2"] { padding: 0 10px !important; height: 32px !important; white-space: nowrap; }
+%settings aside[class*="sidebar_cR4ic2"]:not([class*="mobileNavigationOpen_"]) li[class*="itemContainer_xyJHva"]:has([class*="subnav_"]) > [class*="item_xyJHva"][class*="active_"] { background: var(--lu-chip) !important; box-shadow: var(--lu-chip-edge) !important; }
+%settings aside[class*="sidebar_cR4ic2"]:not([class*="mobileNavigationOpen_"]) [class*="item_xyJHva"]:has([class*="profileCustomizationTab_"])::after { display: none; }
+%settings:has(aside[class*="mobileNavigationOpen_"]) [class*="searchBarContainer_"] { position: absolute !important; top: auto !important; bottom: 12px !important; left: 12px !important; right: 12px !important; width: auto !important; margin: 0 !important; }
+%settings aside[class*="sidebar_cR4ic2"]:not([class*="mobileNavigationOpen_"]) [class*="searchBarContainer_"] { display: block !important; height: 36px !important; z-index: 4; }
+%settings aside[class*="sidebar_cR4ic2"]:not([class*="mobileNavigationOpen_"]) { position: static !important; }
+/* Website spec numbers (phone Settings) */
+%settings aside[class*="sidebar_cR4ic2"]:not([class*="mobileNavigationOpen_"]) [class*="item_xyJHva"] [class*="itemContent_"] div, %settings aside[class*="sidebar_cR4ic2"]:not([class*="mobileNavigationOpen_"]) [class*="item_xyJHva"] [class*="itemContent_"] div * { font-size: 14px !important; font-weight: 600 !important; }
+%settings aside[class*="sidebar_cR4ic2"]:not([class*="mobileNavigationOpen_"]) [class*="icon_xyJHva"] { width: 17px !important; height: 17px !important; }
+%settings aside[class*="sidebar_cR4ic2"]:not([class*="mobileNavigationOpen_"]) [class*="item_xyJHva"]:has([class*="profileCustomizationTab_"]) { height: 44px !important; border-radius: 16px !important; padding: 0 14px 0 6px !important; }
+%settings aside[class*="sidebar_cR4ic2"]:not([class*="mobileNavigationOpen_"]) [class*="profileCustomizationTab_"] [class*="textContainer_"] > div:first-child { font-size: 14px !important; font-weight: 650 !important; }
+%settings aside[class*="sidebar_cR4ic2"]:not([class*="mobileNavigationOpen_"]) [class*="profileCustomizationTab_"] [class*="editProfilesRow_"], %settings aside[class*="sidebar_cR4ic2"]:not([class*="mobileNavigationOpen_"]) [class*="profileCustomizationTab_"] [class*="editProfilesRow_"] * { font-size: 12px !important; }
+%settings aside[class*="sidebar_cR4ic2"]:not([class*="mobileNavigationOpen_"]) [class*="item_8qMUr2"] { border-radius: 11px !important; padding: 0 12px !important; }
+%settings aside[class*="sidebar_cR4ic2"]:not([class*="mobileNavigationOpen_"]) [class*="item_8qMUr2"], %settings aside[class*="sidebar_cR4ic2"]:not([class*="mobileNavigationOpen_"]) [class*="item_8qMUr2"] * { font-size: 13.5px !important; font-weight: 600 !important; color: var(--lu-ink-3) !important; }
+%settings aside[class*="sidebar_cR4ic2"]:not([class*="mobileNavigationOpen_"]) [class*="item_8qMUr2"][class*="active_"], %settings aside[class*="sidebar_cR4ic2"]:not([class*="mobileNavigationOpen_"]) [class*="item_8qMUr2"][class*="active_"] * { background: var(--lu-fill-2) !important; box-shadow: none !important; color: var(--lu-ink) !important; }
+%settings [class*="contentHeader_"] [class*="breadcrumbText_"] { font-size: 20px !important; line-height: 26px !important; }
+%settings [class*="categories_"] [class*="container_Gl6U0S"] [class*="container_Gl6U0S"] { min-height: 56px !important; padding: 10px 16px !important; }
+%settings [class*="categories_"] [class*="container_Gl6U0S"] [class*="container_Gl6U0S"]:has([class*="container_Gl6U0S"]) { padding: 0 !important; }
+%settings [class*="categories_"] :is(label[class*="label_VhFsFg"], [class*="baseControlItemTitle_"] h2) { font-size: 15px !important; }
+%settings [class*="categories_"] [class*="container_Gl6U0S"] [class*="container_Gl6U0S"] :is([class*="body-sm"], [class*="text-sm"]) { font-size: 12.5px !important; }
+%settings [class*="control_"] :is([class*="select_uFkqU2"], [class*="selectField_"]) { height: 36px !important; min-height: 36px !important; border-radius: 12px !important; width: auto !important; min-width: 0; max-width: 220px; }
+%settings [class*="control_"] :is([class*="container_uFkqU2"], [class*="selectFieldContainer_"]) { width: auto !important; max-width: 220px; }
+%settings [class*="container_VhFsFg"]:has([class*="slider_"]) { flex-direction: column !important; align-items: stretch !important; gap: 10px !important; }
+%settings [class*="container_VhFsFg"]:has([class*="slider_"]) > [class*="labelContainer_"] { flex: none !important; }
+%settings [class*="slider_OnqacX"] [class*="grabber_"] { width: 22px !important; height: 22px !important; margin-top: -11px !important; }
+%settings [class*="categories_"] [class*="container_Gl6U0S"] [class*="container_Gl6U0S"]:has([class*="group_oJuRbG"]) { padding: 0 !important; }
+
+/* phone Settings list: the sidebar is a fixed column (title, account card, floating search); only the section list
+   scrolls, fading out before the search and ending with room above it. The account card matches desktop's raised card. */
+%settings:has(aside[class*="mobileNavigationOpen_"]) nav[aria-label="Settings pages"] { display: flex !important; flex-direction: column !important; flex: 1 1 auto !important; min-height: 0 !important; width: auto !important; height: auto !important; overflow: hidden !important; padding: 0 !important; margin: 0 !important; }
+%settings:has(aside[class*="mobileNavigationOpen_"]) nav[aria-label="Settings pages"] [class*="navScroller_"] { display: block !important; flex: 1 1 auto !important; min-height: 0 !important; height: auto !important; width: auto !important; overflow-x: hidden !important; overflow-y: auto !important; padding: 0 0 84px !important; margin: 0 !important; -webkit-mask: linear-gradient(180deg, transparent, #000 8px, #000 calc(100% - 92px), transparent calc(100% - 68px)) !important; mask: linear-gradient(180deg, transparent, #000 8px, #000 calc(100% - 92px), transparent calc(100% - 68px)) !important; }
+%settings:has(aside[class*="mobileNavigationOpen_"]) [class*="item_xyJHva"]:has([class*="profileCustomizationTab_"]) { background: var(--lu-fill-1) !important; box-shadow: inset 0 0 0 1px var(--lu-hair) !important; }
+
+/* phone Settings page: the account chip in the strip is a 40 px chip like its neighbours (face + name, one line) */
+%settings aside[class*="sidebar_cR4ic2"]:not([class*="mobileNavigationOpen_"]) [class*="item_xyJHva"]:has([class*="profileCustomizationTab_"]) { height: 40px !important; min-height: 0 !important; padding: 0 14px 0 4px !important; margin: 0 !important; border-radius: 14px !important; background: var(--lu-fill-1) !important; box-shadow: none !important; }
+%settings aside[class*="sidebar_cR4ic2"]:not([class*="mobileNavigationOpen_"]) [class*="profileCustomizationTab_"] [class*="editProfilesRow_"] { display: none !important; }
+%settings aside[class*="sidebar_cR4ic2"]:not([class*="mobileNavigationOpen_"]) [class*="profileCustomizationTab_"] > [class*="wrapper_"], %settings aside[class*="sidebar_cR4ic2"]:not([class*="mobileNavigationOpen_"]) [class*="profileCustomizationTab_"] > [class*="wrapper_"] svg { width: 32px !important; height: 32px !important; }
+/* rows on a phone: the label stays on one line; the value and its key wrap below when they don't fit, the value
+   ellipsized, the key never squeezed */
+[class*="content_3Rvb29"] [class*="baseControlItem_"] { flex-wrap: wrap !important; row-gap: 8px !important; height: auto !important; min-height: 32px; }
+[class*="content_3Rvb29"] [class*="baseControlItemContent_"] { flex: 1 0 auto !important; min-width: 0 !important; }
+[class*="content_3Rvb29"] [class*="baseControlItemTitle_"] h2, [class*="content_3Rvb29"] [class*="baseControlItemTitle_"] h2 * { white-space: nowrap !important; }
+[class*="content_3Rvb29"] [class*="baseControlItemTrailingElement_"] { flex: 0 1 auto !important; min-width: 0 !important; max-width: 100% !important; margin-left: auto !important; }
+[class*="content_3Rvb29"] [class*="baseControlItemTrailingElement_"] > [class*="stack_"] { min-width: 0 !important; max-width: 100% !important; gap: 12px !important; }
+[class*="content_3Rvb29"] [class*="baseControlItemTrailingElement_"] > [class*="stack_"] > div { min-width: 0 !important; overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; }
+[class*="content_3Rvb29"] [class*="baseControlItemTrailingElement_"] button { flex: none !important; }
+%settings aside[class*="sidebar_cR4ic2"]:not([class*="mobileNavigationOpen_"]) [class*="profileCustomizationTab_"] { width: auto !important; flex: none !important; }
+%settings aside[class*="sidebar_cR4ic2"]:not([class*="mobileNavigationOpen_"]) [class*="profileCustomizationTab_"] [class*="textContainer_"] { flex: none !important; width: auto !important; min-width: max-content !important; }
+
+/* phone: context menus are bottom sheets (LumaUI phone rule), not popovers floating mid-screen. Full width with
+   8 px edges, anchored at the foot, a grabber, the room dimmed behind; 46 px touch rows. Submenus open in the same
+   place, on top. */
+[class*="layer_q63kB5"]:has(> [class*="menu_M3qk4j"]) { position: fixed !important; top: auto !important; left: 8px !important; right: 8px !important; bottom: 8px !important; inset: auto 8px 8px 8px !important; width: auto !important; transform: none !important; }
+[class*="menu_M3qk4j"] { width: 100% !important; max-width: none !important; min-width: 0 !important; max-height: calc(100vh - 140px) !important; border-radius: 22px !important; padding-top: 14px !important; box-shadow: var(--lu-sh-float), 0 0 0 100vmax rgba(0,0,0,.38) !important; position: relative; }
+[class*="menu_M3qk4j"]::before { content: ""; position: absolute; top: 6px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: var(--lu-fill-3); }
+[class*="menu_M3qk4j"] [class*="scroller_M3qk4j"] { padding: 4px 8px 8px !important; max-height: calc(100vh - 160px) !important; }
+[class*="menu_M3qk4j"] [class*="item_M3qk4j"] { min-height: 46px !important; padding: 0 14px !important; border-radius: 12px !important; font-size: 15px !important; }
+[class*="menu_M3qk4j"] [class*="item_M3qk4j"] [class*="label_"] { font-size: 15px !important; }
+[class*="menu_M3qk4j"] [class*="item_M3qk4j"] svg { width: 20px !important; height: 20px !important; }
+/* inside a phone drawer: Discord's fixed-width slides (inline min-width 442) follow the drawer, and Discord's own mobile
+   CSS pins modal footers to the screen's foot, so they sat on top of the list. The footer stays in the drawer's flow and
+   the scrolling list takes the height left over. */
+[class*="root__KoJTP"] > div { min-width: 0 !important; width: 100% !important; }
+[class*="root__KoJTP"] [class*="slideWrapper_"] { width: 100% !important; height: 100% !important; flex-direction: column !important; }
+[class*="root__KoJTP"] [class*="footer__KoJTP"] { position: relative !important; inset: auto !important; flex: none !important; }
+[class*="root__KoJTP"] [class*="header__KoJTP"] { flex: none !important; }
+[class*="root__KoJTP"] [class*="slideWrapper_"] > [class*="content__KoJTP"] { flex: 1 1 auto !important; min-height: 0 !important; height: auto !important; width: auto !important; }
+[class*="root__KoJTP"] [class*="subtitle_mZNRSI"] { padding: 0 8px !important; }
+
+/* profile cards on a phone: a bottom sheet like the menus (full width, 8 px edges, the room dimmed), scrolling inside */
+[class*="layer_VVADeK"]:has(.user-profile-popout) { position: fixed !important; top: auto !important; left: 8px !important; right: 8px !important; bottom: 8px !important; width: auto !important; height: auto !important; transform: none !important; }
+[class*="layer_VVADeK"]:has(.user-profile-popout) [class*="popoutContainer_"], [class*="layer_VVADeK"]:has(.user-profile-popout) [class*="animator"] { width: 100% !important; margin: 0 !important; transform: none !important; }
+[class*="layer_VVADeK"] .user-profile-popout { width: 100% !important; max-height: calc(100vh - 120px) !important; box-shadow: var(--lu-sh-float), 0 0 0 100vmax rgba(0,0,0,.38), inset 0 0 0 1px var(--lu-hair) !important; }
+
+/* Edit Profile / full profile on a phone: one column (preview, then the tabs and widgets), scrolling, 16 px padding,
+   the island inset evenly */
+[class*="root_ZhNJfE"] [class*="layoutContainer_"] > [class*="outer_P1YEjQ"] { margin: 8px !important; }
+[class*="root_ZhNJfE"] [class*="profileContentInner_"] { padding: 52px 14px 16px !important; overflow-y: auto !important; display: block !important; }
+[class*="root_ZhNJfE"] [class*="profileContentColumns_"] { flex-direction: column !important; width: 100% !important; height: auto !important; gap: 16px !important; }
+[class*="root_ZhNJfE"] main[class*="profile_"] { width: 100% !important; max-width: none !important; height: auto !important; margin: 0 !important; flex: none !important; }
+[class*="root_ZhNJfE"] [class*="container_y4ZEM5"] { width: 100% !important; margin: 0 !important; padding: 0 !important; height: auto !important; overflow: visible !important; }
+[class*="root_ZhNJfE"] [class*="tabListScroller_"] { margin: 0 !important; }
+[class*="root_ZhNJfE"] [class*="tabBarPanel_"], [class*="root_ZhNJfE"] [class*="tabPanelScroller_"] { padding: 0 !important; height: auto !important; overflow: visible !important; }
+[class*="root_ZhNJfE"] [class*="widgetGrid_"] { width: 100% !important; grid-template-columns: 1fr 1fr !important; }
+[class*="root_ZhNJfE"] [class*="empty_jFcvcH"] { width: 100% !important; height: auto !important; }

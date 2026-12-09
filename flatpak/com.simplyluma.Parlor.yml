@@ -1,0 +1,62 @@
+# Parlor as a Flatpak for any distribution. Electron comes from its official release (pinned by checksum);
+# the app is dist/app.asar from tools/pack.mjs (ASAR_ONLY=1): our code, the skin and three icons.
+app-id: com.simplyluma.Parlor
+runtime: org.freedesktop.Platform
+runtime-version: '25.08'
+sdk: org.freedesktop.Sdk
+base: org.electronjs.Electron2.BaseApp
+base-version: '25.08'
+command: parlor
+separate-locales: false
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --socket=pulseaudio
+  - --device=all                                  # cameras for video calls
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.kde.StatusNotifierWatcher     # tray
+  - --filesystem=xdg-download                     # saving attachments
+  - --env=ELECTRON_OZONE_PLATFORM_HINT=auto
+modules:
+  - name: parlor
+    buildsystem: simple
+    sources:
+      - type: archive
+        only-arches: [x86_64]
+        url: https://github.com/electron/electron/releases/download/v45.6.1/electron-v45.6.1-linux-x64.zip
+        sha256: c0970f342bf3d1483195437015f1bb0d319478f6c3d210d538ed21e4222f6a3c
+        dest: electron
+        strip-components: 0
+      - type: archive
+        only-arches: [aarch64]
+        url: https://github.com/electron/electron/releases/download/v45.6.1/electron-v45.6.1-linux-arm64.zip
+        sha256: 1943c907c218ad10579a0cab7b2a0e19c4ad3c3c0206f571de58b1cdba536213
+        dest: electron
+        strip-components: 0
+      - type: file
+        path: ../dist/app.asar
+      - type: file
+        path: parlor.sh
+      - type: file
+        path: com.simplyluma.Parlor.desktop
+      - type: file
+        path: com.simplyluma.Parlor.metainfo.xml
+      - type: file
+        path: ../assets/parlor-512.png
+      - type: file
+        path: ../assets/parlor.svg
+    build-commands:
+      - install -d /app/parlor
+      - cp -R electron/. /app/parlor/
+      - mv /app/parlor/electron /app/parlor/parlor
+      - rm -f /app/parlor/resources/default_app.asar
+      # Chromium's own UI strings only (Parlor's text comes from Discord's page): keep English
+      - find /app/parlor/locales -name '*.pak' ! -name 'en-US.pak' -delete
+      - install -Dm644 app.asar /app/parlor/resources/app.asar
+      - install -Dm755 parlor.sh /app/bin/parlor
+      - install -Dm644 com.simplyluma.Parlor.desktop /app/share/applications/com.simplyluma.Parlor.desktop
+      - install -Dm644 com.simplyluma.Parlor.metainfo.xml /app/share/metainfo/com.simplyluma.Parlor.metainfo.xml
+      - install -Dm644 parlor-512.png /app/share/icons/hicolor/512x512/apps/com.simplyluma.Parlor.png
+      - install -Dm644 parlor.svg /app/share/icons/hicolor/scalable/apps/com.simplyluma.Parlor.svg

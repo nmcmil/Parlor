@@ -1,0 +1,15 @@
+/* generated from skin-src/phone-list.css; edit there */
+
+.base_pog62O { grid-template-columns: [start] 72px [guildsEnd] minmax(0, 1fr) [channelsEnd] 0 [end] !important; }
+.page_pog62O { display: none !important; }
+.sidebarList_pog62O { width: auto !important; max-width: none !important; padding-right: 8px; }
+.sidebar_pog62O { width: 100% !important; }
+.panels_pog62O { width: auto !important; }
+
+
+.panels_pog62O { bottom: 8px !important; }
+.panels_pog62O::before { left: 79px !important; right: 11px !important; width: auto !important; border-radius: 28px !important; }
+.panels_pog62O > .container_g6VwXp { height: 56px !important; min-height: 56px !important; border-radius: 28px !important; }
+.panels_pog62O:has(.rtcConnectionStatus_4LJE6I) > .container_g6VwXp { border-radius: 0 0 28px 28px !important; }
+.panels_pog62O > .wrapper_9U6LUN:has(.rtcConnectionStatus_4LJE6I) { border-radius: 28px 28px 0 0 !important; }
+.sidebarList_pog62O { padding-bottom: 80px !important; }

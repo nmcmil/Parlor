@@ -1,0 +1,19 @@
+{
+  "name": "parlor",
+  "productName": "Parlor",
+  "version": "0.7.0",
+  "description": "An unofficial LumaUI client for Discord",
+  "main": "src/main.js",
+  "desktopName": "com.simplyluma.Parlor.desktop",
+  "license": "GPL-3.0-or-later",
+  "private": true,
+  "scripts": {
+    "skin": "node tools/build-skin.mjs",
+    "start": "node tools/build-skin.mjs && electron .",
+    "dist": "node tools/build-skin.mjs && node tools/pack.mjs"
+  },
+  "devDependencies": {
+    "@electron/asar": "4.3.4",
+    "electron": "45.6.1"
+  }
+}

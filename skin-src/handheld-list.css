@@ -1,0 +1,2 @@
+/* phone list: no title strip (Parlor's name is the shell's job); the content starts under the status bar */
+%base { --custom-app-top-bar-height: 8px !important; }

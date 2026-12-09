@@ -1,0 +1,5 @@
+/* generated from skin-src/phone-page.css; edit there */
+
+.base_pog62O { grid-template-columns: [start] 0 [guildsEnd] 0 [channelsEnd] minmax(0, 1fr) [end] !important; }
+.sidebar_pog62O, .guilds_pog62O, .panels_pog62O { display: none !important; }
+.page_pog62O { padding: 0 8px 8px 8px !important; }

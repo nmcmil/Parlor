@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.simplyluma.Parlor</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Parlor</name>
+  <summary>An unofficial LumaUI client for Discord</summary>
+  <developer id="com.simplyluma"><name>Luma</name></developer>
+  <description>
+    <p>Parlor opens Discord's own web client in a calm LumaUI window: Luma's materials, the Figtree typeface and Lucide icons, with notifications, an unread badge and a tray entry.</p>
+    <p>Discord's page is loaded exactly as Discord serves it. Parlor only adds a stylesheet, the same thing a userstyle does in a browser: no client modification, no plugins and no use of Discord's API. It follows your system's light and dark appearance and becomes a one-column phone layout on small screens.</p>
+    <p>Use Parlor at your own risk. Parlor is not made by, affiliated with or endorsed by Discord Inc. Discord's Terms of Service do not allow third-party clients or modifications to Discord's client, and Parlor is one, even though it only restyles Discord's real web client. Discord could limit or close an account that uses it.</p>
+    <p>Parlor builds on Vesktop's approach to a desktop Discord shell, without Vencord. Discord is a trademark of Discord Inc.</p>
+  </description>
+  <launchable type="desktop-id">com.simplyluma.Parlor.desktop</launchable>
+  <url type="homepage">https://github.com/nmcmil/Parlor</url>
+  <url type="bugtracker">https://github.com/nmcmil/Parlor/issues</url>
+  <categories><category>Network</category><category>InstantMessaging</category></categories>
+  <content_rating type="oars-1.1"><content_attribute id="social-chat">intense</content_attribute><content_attribute id="social-audio">intense</content_attribute></content_rating>
+  <supports><control>pointing</control><control>keyboard</control><control>touch</control></supports>
+  <requires><display_length compare="ge">360</display_length></requires>
+  <releases>
+    <release version="0.7.0" date="2026-12-09"><description><p>First public release.</p></description></release>
+  </releases>
+</component>

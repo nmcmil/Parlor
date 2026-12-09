@@ -1,0 +1,39 @@
+/* Parlor's own chrome: the parts that float over Discord's top bar. Values are LumaUI's (kit/lumakit.css, luma-73.css). */
+:root { --font: Figtree, system-ui, sans-serif; --ease: cubic-bezier(.3, .7, .2, 1); }
+:root[data-mode="dark"] { --ink: oklch(0.965 0.003 265); --ink-2: oklch(0.82 0.005 265); --ink-3: oklch(0.65 0.006 265); --fill-1: oklch(1 0 0 / .07); --fill-2: oklch(1 0 0 / .1);
+  --chip: oklch(0.405 0.008 265); --chip-edge: inset 0 1px 0 oklch(1 0 0 / .1), 0 0 0 1px rgba(0,0,0,.32), 0 1px 2px rgba(0,0,0,.35); color-scheme: dark; }
+:root[data-mode="light"] { --ink: oklch(0.2 0.008 265); --ink-2: oklch(0.38 0.008 265); --ink-3: oklch(0.54 0.008 265); --fill-1: oklch(0.2 0.01 265 / .05); --fill-2: oklch(0.2 0.01 265 / .085);
+  --chip: #fff; --chip-edge: inset 0 1px 0 #fff, 0 0 0 1px rgba(20,22,26,.11), 0 1px 2px rgba(20,22,26,.14), 0 3px 8px -3px rgba(20,22,26,.14); color-scheme: light; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+body { font: 13px/1.45 var(--font); letter-spacing: -.006em; color: var(--ink); -webkit-font-smoothing: antialiased; user-select: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: default; }
+svg.i { width: 16px; height: 16px; flex: none; }
+#part { height: 46px; display: flex; align-items: center; }
+
+/* left: the app's mark and name (LumaUI .tbar); on a phone page, Back */
+.left { gap: 9px; padding: 0 0 0 14px; -webkit-app-region: drag; }
+.left img { width: 22px; height: 22px; border-radius: 6px; box-shadow: 0 1px 2px rgba(0,0,0,.3); }
+.left b { font-weight: 600; font-size: 13.5px; letter-spacing: -.01em; }
+.left .back { -webkit-app-region: no-drag; height: 30px; padding: 0 10px 0 4px; margin-left: -6px; border-radius: 9px; display: inline-flex; align-items: center; gap: 2px; color: var(--ink-2); font-weight: 500; }
+.left .back:hover { background: var(--fill-1); color: var(--ink); } .left .back svg.i { width: 18px; height: 18px; }
+
+/* right: window controls (LumaUI .wctl, as placed in .iwin: top 8, right 10) */
+#part.right { justify-content: flex-end; align-items: flex-start; padding: 8px 10px 0 0; -webkit-app-region: drag; }
+.wctl { display: flex; gap: 2px; }
+.wctl button { -webkit-app-region: no-drag; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; color: var(--ink-3); transition: background .12s, color .12s; }
+.wctl button:hover { background: var(--fill-2); color: var(--ink); } .wctl button[data-w="close"]:hover { background: oklch(0.6 0.2 25); color: #fff; }
+.wctl svg.i { width: 14px; height: 14px; }
+
+/* share: files waiting to be dragged into a conversation (the global file card, small) */
+.share { justify-content: center; gap: 6px; -webkit-app-region: drag; }
+.card { -webkit-app-region: no-drag; flex: none; width: 170px; height: 34px; display: inline-flex; align-items: center; gap: 8px; padding: 0 4px 0 8px; border-radius: 12px; background: var(--chip); box-shadow: var(--chip-edge); cursor: grab; }
+.card .face { width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; background: var(--fill-2); color: var(--ink-2); flex: none; } .card .face svg.i { width: 13px; height: 13px; }
+.card .tx { min-width: 0; display: grid; line-height: 1.15; } .card b { font-size: 12px; font-weight: 600; letter-spacing: .01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card small { white-space: nowrap; font-size: 11px; color: var(--ink-3); letter-spacing: .01em; }
+.card .x { width: 24px; height: 24px; border-radius: 8px; display: grid; place-items: center; color: var(--ink-3); flex: none; } .card .x:hover { background: var(--fill-1); color: var(--ink); } .card .x svg.i { width: 12px; height: 12px; }
+.share .hint { flex: none; margin-left: 4px; font-size: 12px; color: var(--ink-3); letter-spacing: .01em; white-space: nowrap; }
+/* a phone: Back alone, a 44 px round touch target in the conversation's header row */
+html[data-handheld] #part.left { height: 44px; padding: 0; justify-content: center; -webkit-app-region: no-drag; }
+html[data-handheld] .left .back { width: 44px; height: 44px; margin: 0; padding: 0; border-radius: 22px; justify-content: center; color: var(--ink); }
+html[data-handheld] .left .back svg.i { width: 22px; height: 22px; }
