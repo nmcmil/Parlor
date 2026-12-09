@@ -49,7 +49,7 @@ Parlor is close to a browser tab with a userstyle, and it stays deliberately sma
   from [Releases](https://github.com/nmcmil/Parlor/releases), then:
 
   ```sh
-  flatpak install --user parlor-0.7.0-x86_64.flatpak
+  flatpak install --user parlor-0.7.1-x86_64.flatpak
   ```
 
   It needs the Flathub remote for its runtime (`org.freedesktop.Platform` 25.08 and the Electron
