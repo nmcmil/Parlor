@@ -13,7 +13,19 @@ and becomes a one-column phone layout on small screens.
 > [How it works](#how-it-works)), but that doesn't make it permitted. Discord could limit or close an
 > account that uses it. If that risk isn't acceptable to you, use Discord's official apps.
 
-<!-- screenshots: desktop-1, desktop-2, phone-1, phone-2 (screenshots/) -->
+<p align="center">
+  <img src="screenshots/desktop-1.png" width="100%" alt="A server channel with the member list, in LumaUI's dark style">
+</p>
+<p align="center">
+  <img src="screenshots/desktop-2.png" width="100%" alt="A voice room, with the call controls in one floating bar">
+</p>
+<p align="center">
+  <img src="screenshots/phone-1.png" width="36%" alt="A server's channels on a phone">
+  &nbsp;
+  <img src="screenshots/phone-2.png" width="36%" alt="A conversation on a phone">
+</p>
+
+<sub>Screenshots show a made-up community. Credits for everything in them: <code>screenshots/CREDITS.txt</code>.</sub>
 
 ## How it works
 

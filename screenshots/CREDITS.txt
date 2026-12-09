@@ -1,0 +1,15 @@
+Parlor store screenshots: what is in each picture and where it comes from
+
+People, servers and messages: made up for these screenshots. Avatars and server icons are initials on flat colour; no photos.
+
+Image attachment in #design (desktop-1, phone-2): drawn for these screenshots (src/art/icons-board.html).
+  The glyphs on it are Lucide icons (lucide.dev), ISC licence. Parlor already ships Lucide with the same licence (assets/lucide/LUCIDE_LICENSE.txt).
+
+App UI glyphs (rail, toolbar, call bar): Lucide, ISC licence, as above.
+
+Parlor mark (home tile, title): assets/parlor.svg, the app's own icon.
+
+Typeface: Figtree, SIL Open Font Licence 1.1 (assets/OFL.txt).
+
+Desktop background: Luma's "ember" wallpaper, part of Luma's own wallpaper collection (assets/wallpapers/ember.png in the Luma source, shipped in the OS wallpaper picker). Shown blurred, as the shell blurs it: drawn at a quarter of the screen size with blur(14px) saturate(1.35), then scaled up. Decision: any Luma wallpaper may be used, always the blurred version.
+

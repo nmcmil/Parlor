@@ -12,6 +12,24 @@
     <p>Use Parlor at your own risk. Parlor is not made by, affiliated with or endorsed by Discord Inc. Discord's Terms of Service do not allow third-party clients or modifications to Discord's client, and Parlor is one, even though it only restyles Discord's real web client. Discord could limit or close an account that uses it.</p>
     <p>Parlor builds on Vesktop's approach to a desktop Discord shell, without Vencord. Discord is a trademark of Discord Inc.</p>
   </description>
+  <screenshots>
+    <screenshot type="default">
+      <caption>A server channel with the member list, in LumaUI's dark style</caption>
+      <image type="source" width="1600" height="1000">https://raw.githubusercontent.com/nmcmil/Parlor/main/screenshots/desktop-1.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>A voice room, with the call controls in one floating bar</caption>
+      <image type="source" width="1600" height="1000">https://raw.githubusercontent.com/nmcmil/Parlor/main/screenshots/desktop-2.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>A server's channels on a phone</caption>
+      <image type="source" width="1080" height="2340">https://raw.githubusercontent.com/nmcmil/Parlor/main/screenshots/phone-1.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>A conversation on a phone</caption>
+      <image type="source" width="1080" height="2340">https://raw.githubusercontent.com/nmcmil/Parlor/main/screenshots/phone-2.png</image>
+    </screenshot>
+  </screenshots>
   <launchable type="desktop-id">com.simplyluma.Parlor.desktop</launchable>
   <url type="homepage">https://github.com/nmcmil/Parlor</url>
   <url type="bugtracker">https://github.com/nmcmil/Parlor/issues</url>
