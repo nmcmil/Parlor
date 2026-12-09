@@ -1,4 +1,4 @@
 desktop-1.png: A server channel with the member list, in LumaUI's dark style
-desktop-2.png: A voice room, with the call controls in one floating bar
+desktop-2.png: A development channel with a code block, a bot post and replies
 phone-1.png: A server's channels on a phone
 phone-2.png: A conversation on a phone

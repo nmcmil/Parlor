@@ -17,7 +17,7 @@ and becomes a one-column phone layout on small screens.
   <img src="screenshots/desktop-1.png" width="100%" alt="A server channel with the member list, in LumaUI's dark style">
 </p>
 <p align="center">
-  <img src="screenshots/desktop-2.png" width="100%" alt="A voice room, with the call controls in one floating bar">
+  <img src="screenshots/desktop-2.png" width="100%" alt="A development channel with a code block, a bot post and replies">
 </p>
 <p align="center">
   <img src="screenshots/phone-1.png" width="36%" alt="A server's channels on a phone">

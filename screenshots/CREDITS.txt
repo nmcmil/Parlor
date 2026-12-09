@@ -13,3 +13,5 @@ Typeface: Figtree, SIL Open Font Licence 1.1 (assets/OFL.txt).
 
 Desktop background: Luma's "ember" wallpaper, part of Luma's own wallpaper collection (assets/wallpapers/ember.png in the Luma source, shipped in the OS wallpaper picker). Shown blurred, as the shell blurs it: drawn at a quarter of the screen size with blur(14px) saturate(1.35), then scaled up. Decision: any Luma wallpaper may be used, always the blurred version.
 
+
+Drawn one-to-one from captures of the shipping app; layout only, no content from the captures.
