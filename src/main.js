@@ -40,7 +40,7 @@ function saveSettings() { try { fs.writeFileSync(settingsFile(), JSON.stringify(
 
 let win, dc, left, right, share, tray;
 let quitting = false, unread = 0, phone = false, handheld = false, phoneState = 'list', lastPath = '', pending = [];
-const cssKeys = new Map();
+const cssKeys = new Map(), cssTexts = new Map();
 
 /* A plain Chrome UA: the same string Chrome on Linux sends (and Vesktop), without the Electron/app tokens. */
 const chromeUA = () => `Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${process.versions.chrome.split('.')[0]}.0.0.0 Safari/537.36`;
@@ -51,17 +51,23 @@ const read = f => { try { return fs.readFileSync(path.join(SKIN, f), 'utf8'); } 
 /* Sheets belong to one document. Discord replaces its document while starting (login, reloads): an insert that lands on
    a document that is gone is dropped, a failed insert never stops the other slots, and the next dom-ready (or the
    did-finish-load check below) inserts again. */
-const cssQueue = new Map();
-let doc = 0;
+let cssQueue = new Map();
+let doc = 0, docReady = false;   /* insertCSS before dom-ready does not stick: until then nothing is inserted (dom-ready applies it all) */
 function setCss(slot, text) {
   const swap = async () => {
-    if (!dc) return;
-    const wc = dc.webContents, gen = doc, old = cssKeys.get(slot);
+    if (!dc || !docReady) return;
+    if (cssTexts.get(slot) === text && (cssKeys.has(slot) || !text)) return;   /* unchanged: no swap, no restyle */
+    const wc = dc.webContents, gen = doc, old = cssKeys.get(slot), t0 = DEV ? performance.now() : 0;
     let key = null;
     try { if (text) key = await wc.insertCSS(text, { cssOrigin: 'author' }); } catch { return; }
+    if (DEV) console.log(`[css] ${slot} ${text.length} B insert ${Math.round(performance.now() - t0)} ms`);   /* dev only: swap timing */
     if (gen !== doc) return;
     if (key) cssKeys.set(slot, key); else cssKeys.delete(slot);
-    if (old) await wc.removeInsertedCSS(old).catch(() => {});
+    cssTexts.set(slot, text);
+    /* the phone's list/page sheet: the new one already wins, so the old one goes once the screen has settled (its
+       removal restyles the page too, and should not land in the middle of opening a channel) */
+    if (old && slot === 'state' && key) setTimeout(() => { if (gen === doc) wc.removeInsertedCSS(old).catch(() => {}); }, 1200);
+    else if (old) await wc.removeInsertedCSS(old).catch(() => {});
   };
   const next = (cssQueue.get(slot) || Promise.resolve()).then(swap, swap).catch(() => {});
   cssQueue.set(slot, next);
@@ -75,10 +81,14 @@ async function applySkin() {
   await setCss('icons', read('icons.css'));
   await applyPhone();
 }
+/* The phone layout is three slots so a list/page change swaps only a small sheet: 'phone' and 'device' stay put, and
+   'state' holds the list or page rules. Each state sheet sets every layout property the other one sets, so the new
+   sheet (inserted last) wins at once and removing the old one changes nothing: no blank or shifting frame. */
 async function applyPhone() {
-  await setCss('phone', phone ? read('phone.css') + '\n' + read(`phone-${phoneState}.css`) : '');
+  await setCss('phone', phone ? read('phone.css') : '');
+  await setCss('device', handheld ? read('handheld.css') : '');   /* a phone's own window: no title strip, no outline */
   placeLeft();
-  await setCss('device', handheld ? read('handheld.css') + '\n' + (phone ? read(`handheld-${phoneState}.css`) : '') : '');   /* a phone's own window: no title strip, no outline */
+  await setCss('state', phone ? read(`phone-${phoneState}.css`) + '\n' + (handheld ? read(`handheld-${phoneState}.css`) : '') : '');
   send('state', { phone, handheld, phoneState, mode: mode(), max: win?.isMaximized(), pending });
 }
 
@@ -136,8 +146,8 @@ function createWindow() {
 
   const wc = dc.webContents;
   wc.setUserAgent(chromeUA());
-  wc.on('did-navigate', () => { doc++; cssKeys.clear(); });   /* a new document has none of our sheets */
-  wc.on('dom-ready', applySkin);
+  wc.on('did-navigate', () => { doc++; docReady = false; cssKeys.clear(); cssTexts.clear(); cssQueue = new Map(); });   /* a new document has none of our sheets */
+  wc.on('dom-ready', () => { docReady = true; applySkin(); });
   wc.on('did-finish-load', () => { if (!['fonts', 'theme', 'base', 'icons'].every(k => cssKeys.has(k))) applySkin(); });
   wc.on('page-title-updated', (_e, t) => { const m = /^\((\d+)\)/.exec(t); setUnread(m ? +m[1] : (/^[•·]/.test(t) ? -1 : 0)); });
   wc.on('did-navigate-in-page', (_e, url, main) => { if (main) onPath(new URL(url).pathname); });
@@ -266,12 +276,19 @@ app.whenReady().then(() => {
   takeFiles(process.argv.slice(app.isPackaged ? 1 : 2));
 });
 
-/* Parlor was called Diskord before its first release: move that profile (settings and the signed-in session) over once. */
+/* Parlor was called Diskord before its first release: move that profile (settings and the signed-in session) over once.
+   Electron may already have created an empty Parlor folder by the time this runs, so the move goes item by item into it
+   whenever Parlor has no session of its own yet. Nothing has opened the session at this point. */
 function migrateFromDiskord() {
   try {
     const now = app.getPath('userData'), old = path.join(path.dirname(now), 'Diskord');
-    if (fs.existsSync(now) || !fs.existsSync(old)) return;
-    fs.renameSync(old, now);
+    const session = d => fs.existsSync(path.join(d, 'Partitions', 'parlor')) || fs.existsSync(path.join(d, 'Partitions', 'diskord'));
+    if (!fs.existsSync(old) || !session(old) || (fs.existsSync(now) && session(now))) return;
+    fs.mkdirSync(now, { recursive: true });
+    for (const name of fs.readdirSync(old)) {
+      if (/^Singleton/.test(name) || fs.existsSync(path.join(now, name))) continue;
+      fs.renameSync(path.join(old, name), path.join(now, name));
+    }
     const rename = (a, b) => { if (fs.existsSync(path.join(now, a)) && !fs.existsSync(path.join(now, b))) fs.renameSync(path.join(now, a), path.join(now, b)); };
     rename('diskord.json', 'parlor.json');
     rename(path.join('Partitions', 'diskord'), path.join('Partitions', 'parlor'));

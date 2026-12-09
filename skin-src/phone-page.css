@@ -2,3 +2,6 @@
 %base { grid-template-columns: [start] 0 [guildsEnd] 0 [channelsEnd] minmax(0, 1fr) [end] !important; }
 %sidebar, %guilds, %panels { display: none !important; }
 %page { padding: 0 8px 8px 8px !important; }
+
+/* the page shows what the list hides (Discord's own display value), so it wins as soon as it is inserted */
+%page { display: flex !important; }

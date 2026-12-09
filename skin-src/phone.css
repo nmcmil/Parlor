@@ -211,3 +211,15 @@ section[aria-label="Channel header"] [class*="search_"], section[aria-label="Cha
 [class*="root_ZhNJfE"] [class*="tabBarPanel_"], [class*="root_ZhNJfE"] [class*="tabPanelScroller_"] { padding: 0 !important; height: auto !important; overflow: visible !important; }
 [class*="root_ZhNJfE"] [class*="widgetGrid_"] { width: 100% !important; grid-template-columns: 1fr 1fr !important; }
 [class*="root_ZhNJfE"] [class*="empty_jFcvcH"] { width: 100% !important; height: auto !important; }
+
+/* members on a phone: the desktop's second island (a backdrop reserved 284 px from the right, the header pulled in for
+   it) would be an empty column here, and Discord keeps the list itself at 0 x 0 at this width. Turned on, the list is a
+   sheet over the conversation under its header; the header's members key closes it again. */
+%chat:has(aside%membersWrap)::before, %chat:has(aside%membersWrap)::after { display: none !important; }
+%chat:has(aside%membersWrap) { background: var(--lu-isle) !important; }
+%chat:has(aside%membersWrap) %chatHeader, %chat:has(aside%membersWrap) section[aria-label="Channel header"] { margin-right: 0 !important; }
+%chat:has(aside%membersWrap) aside%membersWrap, aside%membersWrap { display: block !important; position: fixed !important; top: 64px !important; left: 8px !important; right: 8px !important; bottom: 8px !important;
+  width: auto !important; height: auto !important; max-height: none !important; min-width: 0 !important; margin: 0 !important; z-index: 60 !important;
+  border-radius: 20px !important; corner-shape: superellipse(1.6); overflow: hidden !important; background: var(--lu-pop) !important;
+  box-shadow: var(--lu-sh-float), inset 0 0 0 1px var(--lu-hair) !important; }
+aside%membersWrap [class*="members_"] { height: 100% !important; width: 100% !important; padding: 8px 0 12px !important; }

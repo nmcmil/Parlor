@@ -1,7 +1,7 @@
 {
   "name": "parlor",
   "productName": "Parlor",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "An unofficial LumaUI client for Discord",
   "main": "src/main.js",
   "desktopName": "com.simplyluma.Parlor.desktop",

@@ -13,3 +13,9 @@
 .panels_pog62O:has(.rtcConnectionStatus_4LJE6I) > .container_g6VwXp { border-radius: 0 0 28px 28px !important; }
 .panels_pog62O > .wrapper_9U6LUN:has(.rtcConnectionStatus_4LJE6I) { border-radius: 28px 28px 0 0 !important; }
 .sidebarList_pog62O { padding-bottom: 80px !important; }
+
+
+.sidebar_pog62O { display: flex !important; }
+@supports ((grid-template-columns: subgrid) and (white-space-collapse: collapse)) { .sidebar_pog62O { display: grid !important; } }
+.guilds_pog62O { display: flex !important; }
+.panels_pog62O { display: block !important; }

@@ -13,3 +13,9 @@
 %panels:has([class*="rtcConnectionStatus_"]) > [class*="container_g6VwXp"] { border-radius: 0 0 28px 28px !important; }
 %panels > [class*="wrapper_9U6LUN"]:has([class*="rtcConnectionStatus_"]) { border-radius: 28px 28px 0 0 !important; }
 %sidebarList { padding-bottom: 80px !important; }
+
+/* the list shows what the page hides (Discord's own display values), so it wins as soon as it is inserted */
+%sidebar { display: flex !important; }
+@supports ((grid-template-columns: subgrid) and (white-space-collapse: collapse)) { %sidebar { display: grid !important; } }
+%guilds { display: flex !important; }
+%panels { display: block !important; }
